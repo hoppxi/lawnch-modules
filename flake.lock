@@ -1,12 +1,32 @@
 {
   "nodes": {
+    "lawnch": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796209838,
+        "narHash": "sha256-Tgr1IHdo0lK+T0KzU9K9deUOz1jeI39PmxRQHmM76/M=",
+        "owner": "hoppxi",
+        "repo": "lawnch",
+        "rev": "1558c12b3ee45464048c52b6ec922f2312507676",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hoppxi",
+        "repo": "lawnch",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1772624091,
-        "narHash": "sha256-QKyJ0QGWBn6r0invrMAK8dmJoBYWoOWy7lN+UHzW1jc=",
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "80bdc1e5ce51f56b19791b52b2901187931f5353",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
         "type": "github"
       },
       "original": {
@@ -18,6 +38,7 @@
     },
     "root": {
       "inputs": {
+        "lawnch": "lawnch",
         "nixpkgs": "nixpkgs"
       }
     }
