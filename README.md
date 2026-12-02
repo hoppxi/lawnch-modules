@@ -1,21 +1,45 @@
-# Lawnch Plugins
+# lawnch modules
 
-This repo contains plugins for [Lawnch](https://github.com/hoppxi/lawnch).
+official modules for [liblawnch](https://github.com/hoppxi/lawnch)
 
-## Plugins
+## modules
 
-- [Calculator](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/calculator) – powerful calculator
-- [Clipboard](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/clipboard) – query clipboard from cliphist
-- [Command](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/command) – run command
-- [Emoji](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/emoji) – query emojis if your font supports them
-- [Files](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/files) – file indexing with option to open folders and files
-- [Google](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/google) – google things with suggestions
-- [Power Menu](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/powermenu) – power menu to create wlogout like window
-- [URL](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/url) - url opener
-- [Wallpapers](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/wallpapers) – query wallpapers from some path
-- [YouTube](https://github.com/hoppxi/lawnch-plugins/tree/main/plugins/youtube) – search on youtube
+| module id | description |
+| :--- | :--- | :--- |
+| `app` | desktop `.desktop` application launcher with submenus for desktop actions |
+| `bin` | `$PATH` executable searcher |
+| `calculator` | math expression evaluator (`wl-copy` action) |
+| `clipboard` | clipboard history via `cliphist` and `wl-copy` |
+| `command` | run arbitrary shell commands directly (`in_terminal`) |
+| `emoji` | unicode emoji picker with build-time embedded table from `emoji.json` |
+| `files` | background directory indexer (`xdg-open` + image previews) |
+| `files-nav` | recursive folder navigator using nested`LawnchSubmenuRef`submenus |
+|`google` | google search with live autocomplete suggestions |
+|`powermenu` | system power actions (`shutdown`, `reboot`, `suspend`, `hibernate`, `log-out`, `lockscreen`) |
+| `wallpapers` | recursive wallpaper browser with image previews |
+|`youtube` | youtube web search launcher |
 
-## Plugin Development
+## building
 
-Lawnch plugins are written in C++ and compiled as shared libraries (`.so`). They communicate with the host application via a VTable API.
-Look into powermenu and google plugins for comprenshive example.
+### all modules cmake
+
+```bash
+cmake -B build
+cmake --build build -j$(nproc)
+```
+
+### one module cmake
+
+```bash
+cmake -S modules/emoji -B build-emoji
+cmake --build build-emoji -j$(nproc)
+```
+
+### nix
+
+```bash
+# build all modules
+nix build
+# build one module:
+nix build .#emoji
+```
