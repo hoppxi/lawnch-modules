@@ -1,9 +1,0 @@
-[plugin]
-name=clipboard
-version=0.2.1-alpha
-author=hoppxi
-description=clipboard plugin
-url=https://github.com/hoppxi/lawnch-plugins
-
-[build]
-src=.
